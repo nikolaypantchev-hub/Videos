@@ -1,6 +1,7 @@
 import "./index.css";
 import { Composition, getStaticFiles } from "remotion";
 import { AIVideo, aiVideoSchema } from "./components/AIVideo";
+import { PillBoxOrbitingGlows } from "./components/PillBoxOrbitingGlows";
 import { FPS, INTRO_DURATION } from "./lib/constants";
 import { getTimelinePath, loadTimelineFromFile } from "./lib/utils";
 
@@ -12,6 +13,14 @@ export const RemotionRoot: React.FC = () => {
 
   return (
     <>
+      <Composition
+        id="PillBoxOrbitingGlows"
+        component={PillBoxOrbitingGlows}
+        fps={FPS}
+        width={1920}
+        height={1080}
+        durationInFrames={FPS * 5}
+      />
       {timelines.map((storyName) => (
         <Composition
           id={storyName}
